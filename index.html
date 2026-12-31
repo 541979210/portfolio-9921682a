@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="robots" content="noindex, nofollow, noimageindex, nosnippet">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="任洲甫的个人主页。记录可控视频生成、数字人动画和三维视觉方向的项目与研发经历。">
+    <title>任洲甫 Zhoufu Ren · 个人主页</title>
+    <link rel="icon" type="image/png" href="./monogram.png">
+    <link rel="stylesheet" href="./fonts.css">
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body id="top">
+    <main class="page">
+      <header class="profile">
+        <h1>任洲甫 <span lang="en">Zhoufu Ren</span></h1>
+        <a class="portrait" href="./portrait.jpg" aria-label="查看任洲甫的海边照片">
+          <img src="./portrait.jpg" width="4284" height="5712" alt="任洲甫在海边">
+        </a>
+        <div class="bio">
+          <p><strong>我是一名多媒体算法工程师，研究可控视频生成、数字人动画和三维视觉。</strong></p>
+          <p>我曾在华为杭研和浙江大华从事算法研发。早期做物体位姿估计，后来用语音和表情驱动人脸动画，也为华为「天生会画」开发了连续帧线稿上色算法。</p>
+        </div>
+        <nav class="profile-links" aria-label="主页导航">
+          <a href="#projects">代表项目</a><span aria-hidden="true">/</span>
+          <a href="#about">个人经历</a><span aria-hidden="true">/</span>
+          <a href="https://gitee.com/mindspore/models/tree/master/official/cv/PVNet">PVNet 源码</a>
+        </nav>
+      </header>
+
+      <section id="projects" aria-labelledby="projects-heading">
+        <h2 id="projects-heading">代表项目</h2>
+        <div class="project-list">
+          <article class="project" id="colorization" aria-labelledby="color-title">
+            <figure>
+              <img src="./colorization.png" width="836" height="446" alt="同一只鸟的线稿和完成配色后的形态">
+              <figcaption>线稿与配色示意</figcaption>
+            </figure>
+            <header class="project-heading">
+              <h3 id="color-title"><a href="./projects.html#colorization">连续帧线稿上色</a></h3>
+              <p class="meta"><span>华为「天生会画」 · MatePad Pro</span><span class="date"><time datetime="2025-02">2025.02</time> 启动</span></p>
+            </header>
+            <p class="abstract">用 DiT 结合线稿、参考图和历史帧为动画上色，让同一角色在相邻片段中保持配色一致。昇腾 310P 上端到端耗时 <strong>5.7 秒/帧</strong>，主观 MOS 较 <span class="unit">U-Net</span> 基线提升 <strong>0.8 分以上</strong>。</p>
+          </article>
+
+          <article class="project" id="expression" aria-labelledby="expression-title">
+            <figure>
+              <img src="./expression.png" width="836" height="446" alt="两张面部轮廓展示嘴角控制点随微笑移动">
+              <figcaption>表情形变示意</figcaption>
+            </figure>
+            <header class="project-heading">
+              <h3 id="expression-title"><a href="./projects.html#expression">交互式表情编辑</a></h3>
+              <p class="meta"><span>华为「魔法表情」 · Mate 80 Pro</span><span class="date"><time datetime="2024-08">2024.08</time> – <time datetime="2025-02">2025.02</time></span></p>
+            </header>
+            <p class="abstract">让照片中的人物做出大幅度表情，同时保留原有的面部特征。将运动关键点从 21 个精简到 13 个，通过分阶段蒸馏，让手机端以 <strong>20 fps</strong> 实时驱动人像。</p>
+          </article>
+
+          <article class="project" id="speech" aria-labelledby="speech-title">
+            <figure>
+              <img src="./speech-latency.png" width="836" height="446" alt="优化前单批推理耗时 8.29 毫秒，优化后 1.6 毫秒" loading="lazy">
+              <figcaption>直播模型单批推理耗时</figcaption>
+            </figure>
+            <header class="project-heading">
+              <h3 id="speech-title"><a href="./projects.html#speech">语音驱动数字人</a></h3>
+              <p class="meta"><span>视频翻译与数字人直播</span><span class="date"><time datetime="2023-06">2023.06</time> – <time datetime="2024-07">2024.07</time></span></p>
+            </header>
+            <p class="abstract">用 3DMM 和多帧参考，让翻译后的视频对上新语音，口型生成的主观 MOS 达到 <strong>4.14</strong>。直播模型经量化与剪枝，单批推理耗时从 <span class="unit">8.29 ms</span> 降至 <strong>1.6 ms</strong>。</p>
+          </article>
+
+          <article class="project" id="face-mesh" aria-labelledby="mesh-title">
+            <figure>
+              <img src="./face-mesh.png" width="836" height="446" alt="三维面部网格上的双眼和嘴部轮廓" loading="lazy">
+              <figcaption>面部网格与轮廓示意</figcaption>
+            </figure>
+            <header class="project-heading">
+              <h3 id="mesh-title"><a href="./projects.html#face-mesh">3D 数字人驱动</a></h3>
+              <p class="meta"><span>语音驱动网格与 4D 人脸标注</span><span class="date"><time datetime="2022-06">2022.06</time> – <time datetime="2023-05">2023.05</time></span></p>
+            </header>
+            <p class="abstract">用 <strong>235 维</strong> 3DMM 系数描述面部运动，针对闭口音、开口音和爆破音训练语音驱动模型。标注工具从二维渲染图提取眼、嘴轮廓，再将其反投影到 4D 人脸数据。</p>
+          </article>
+
+          <article class="project" id="pose" aria-labelledby="pose-title">
+            <figure>
+              <img src="./pose.png" width="836" height="446" alt="三维物体的包围框和局部坐标轴" loading="lazy">
+              <figcaption>物体位姿与坐标系示意</figcaption>
+            </figure>
+            <header class="project-heading">
+              <h3 id="pose-title"><a href="./projects.html#pose">3D 对象 6DoF 位姿估计</a></h3>
+              <p class="meta"><span>华为 HMS AR Engine · 门店 AR 看车</span><span class="date"><time datetime="2020-11">2020.11</time> – <time datetime="2022-05">2022.05</time></span></p>
+            </header>
+            <p class="abstract">在弱纹理和复杂光照下，用稠密特征匹配估计物体的位置与朝向，并用物理渲染合成训练数据。<span class="unit">5 cm / 5°</span> 判据下的位姿准确率从 80.2% 提升至 <strong>92.6%</strong>。</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="about" class="experience" aria-labelledby="about-heading">
+        <h2 id="about-heading">个人经历</h2>
+        <dl>
+          <dt>研发</dt>
+          <dd>华为杭研 · 多媒体算法工程师<br>浙江大华技术股份有限公司 · 智能算法工程师</dd>
+          <dt>教育</dt>
+          <dd>东南大学 · 计算机技术硕士，研究医学图像处理<br>南京邮电大学 · 物联网工程本科</dd>
+          <dt>开源与专利</dt>
+          <dd>为 <a href="https://gitee.com/mindspore/models/tree/master/official/cv/PVNet">MindSpore 的 PVNet 模型</a>适配昇腾平台。<br>获授权发明专利 4 项，涉及安防视觉与医学影像。</dd>
+        </dl>
+      </section>
+      <footer><a href="#top">回到顶部</a></footer>
+    </main>
+  </body>
+</html>

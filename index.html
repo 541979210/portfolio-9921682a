@@ -5,97 +5,138 @@
     <meta name="robots" content="noindex, nofollow, noimageindex, nosnippet">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#ffffff">
-    <meta name="description" content="任洲甫的个人主页。记录可控视频生成、数字人动画和三维视觉方向的项目与研发经历。">
-    <title>任洲甫 Zhoufu Ren · 个人主页</title>
+    <meta name="description" content="任洲甫 Zhoufu Ren，AI算法工程师。研究方向包括视觉生成式AI、3DGS/NeRF渲染、可微渲染、3D渲染、3D位姿估计及2D检测/跟踪/重识别。">
+    <title>任洲甫 Zhoufu Ren · AI算法工程师</title>
     <link rel="icon" type="image/png" href="./monogram.png">
     <link rel="stylesheet" href="./fonts.css">
-    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./style.css?v=2">
   </head>
   <body id="top">
-    <main class="page">
+    <main>
+      <nav aria-label="主页导航">
+        <a class="brand" href="#top" aria-label="任洲甫主页">
+          <svg viewBox="0 0 36 32" width="36" height="32" aria-hidden="true">
+            <path fill="currentColor" d="M1 9 18 0l17 9-17 9z"/>
+            <path stroke="currentColor" fill="none" stroke-width="3" d="m2 15 16 8.5L34 15M2 22l16 8 16-8"/>
+          </svg>
+          <span lang="en">ZHOUFU REN</span>
+        </a>
+        <a href="#projects">明星项目</a>
+        <a href="#about">个人经历</a>
+        <a class="source" href="https://gitee.com/mindspore/models/tree/master/official/cv/PVNet">PVNet 源码 <span aria-hidden="true">↗</span></a>
+      </nav>
+
       <header class="profile">
-        <h1>任洲甫 <span lang="en">Zhoufu Ren</span></h1>
+        <div class="identity">
+          <h1>任洲甫 <span lang="en">Zhoufu Ren</span></h1>
+          <p class="role">AI算法工程师</p>
+        </div>
         <a class="portrait" href="./portrait.jpg" aria-label="查看任洲甫的海边照片">
           <img src="./portrait.jpg" width="4284" height="5712" alt="任洲甫在海边">
         </a>
-        <div class="bio">
-          <p><strong>我是一名多媒体算法工程师，研究可控视频生成、数字人动画和三维视觉。</strong></p>
-          <p>我曾在华为杭研和浙江大华从事算法研发。早期做物体位姿估计，后来用语音和表情驱动人脸动画，也为华为「天生会画」开发了连续帧线稿上色算法。</p>
+        <div class="research">
+          <h2>研究方向</h2>
+          <ol>
+            <li>视觉生成式AI</li>
+            <li>3DGS/NeRF渲染</li>
+            <li>可微渲染</li>
+            <li>3D渲染</li>
+            <li>3D位姿估计</li>
+            <li>2D检测/跟踪/重识别</li>
+          </ol>
         </div>
-        <nav class="profile-links" aria-label="主页导航">
-          <a href="#projects">代表项目</a><span aria-hidden="true">/</span>
-          <a href="#about">个人经历</a><span aria-hidden="true">/</span>
-          <a href="https://gitee.com/mindspore/models/tree/master/official/cv/PVNet">PVNet 源码</a>
-        </nav>
       </header>
 
       <section id="projects" aria-labelledby="projects-heading">
-        <h2 id="projects-heading">代表项目</h2>
+        <h2 id="projects-heading">明星项目 <span lang="en">Selected projects</span></h2>
         <div class="project-list">
-          <article class="project" id="colorization" aria-labelledby="color-title">
-            <figure>
-              <img src="./colorization.png" width="836" height="446" alt="同一只鸟的线稿和完成配色后的形态">
-              <figcaption>线稿与配色示意</figcaption>
-            </figure>
-            <header class="project-heading">
-              <h3 id="color-title"><a href="./projects.html#colorization">连续帧线稿上色</a></h3>
-              <p class="meta"><span>华为「天生会画」 · MatePad Pro</span><span class="date"><time datetime="2025-02">2025.02</time> 启动</span></p>
-            </header>
-            <p class="abstract">用 DiT 结合线稿、参考图和历史帧为动画上色，让同一角色在相邻片段中保持配色一致。昇腾 310P 上端到端耗时 <strong>5.7 秒/帧</strong>，主观 MOS 较 <span class="unit">U-Net</span> 基线提升 <strong>0.8 分以上</strong>。</p>
+          <article id="live">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <rect x="3" y="7" width="34" height="25" rx="5"/>
+              <circle cx="18" cy="16" r="4.5" fill="var(--tint)"/>
+              <path d="M10 28a8 7 0 0 1 16 0M28 13q4 3 0 6m3-9q7 6 0 12"/>
+            </svg>
+            <h3>AI数字人直播</h3>
           </article>
-
-          <article class="project" id="expression" aria-labelledby="expression-title">
-            <figure>
-              <img src="./expression.png" width="836" height="446" alt="两张面部轮廓展示嘴角控制点随微笑移动">
-              <figcaption>表情形变示意</figcaption>
-            </figure>
-            <header class="project-heading">
-              <h3 id="expression-title"><a href="./projects.html#expression">交互式表情编辑</a></h3>
-              <p class="meta"><span>华为「魔法表情」 · Mate 80 Pro</span><span class="date"><time datetime="2024-08">2024.08</time> – <time datetime="2025-02">2025.02</time></span></p>
-            </header>
-            <p class="abstract">让照片中的人物做出大幅度表情，同时保留原有的面部特征。将运动关键点从 21 个精简到 13 个，通过分阶段蒸馏，让手机端以 <strong>20 fps</strong> 实时驱动人像。</p>
+          <article id="colorization">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M16 23C20 16 31 4 35 5s-9 17-14 21z" fill="var(--tint)"/>
+              <path d="M21 26c0 10-12 9-17 8 6-3 3-14 12-11m4-6 6 5"/>
+              <circle cx="7" cy="16" r="2" fill="currentColor"/>
+              <circle cx="14" cy="9" r="2"/>
+            </svg>
+            <h3>线稿上色</h3>
           </article>
-
-          <article class="project" id="speech" aria-labelledby="speech-title">
-            <figure>
-              <img src="./speech-latency.png" width="836" height="446" alt="优化前单批推理耗时 8.29 毫秒，优化后 1.6 毫秒" loading="lazy">
-              <figcaption>直播模型单批推理耗时</figcaption>
-            </figure>
-            <header class="project-heading">
-              <h3 id="speech-title"><a href="./projects.html#speech">语音驱动数字人</a></h3>
-              <p class="meta"><span>视频翻译与数字人直播</span><span class="date"><time datetime="2023-06">2023.06</time> – <time datetime="2024-07">2024.07</time></span></p>
-            </header>
-            <p class="abstract">用 3DMM 和多帧参考，让翻译后的视频对上新语音，口型生成的主观 MOS 达到 <strong>4.14</strong>。直播模型经量化与剪枝，单批推理耗时从 <span class="unit">8.29 ms</span> 降至 <strong>1.6 ms</strong>。</p>
+          <article id="line-art">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M6 34 11 14l13-4 6 6-4 13z" fill="var(--tint)"/>
+              <path d="m6 34 10-10m6-16 5-5 10 10-5 5z"/>
+              <circle cx="18.5" cy="21.5" r="3.5" fill="white"/>
+            </svg>
+            <h3>线稿提取</h3>
           </article>
-
-          <article class="project" id="face-mesh" aria-labelledby="mesh-title">
-            <figure>
-              <img src="./face-mesh.png" width="836" height="446" alt="三维面部网格上的双眼和嘴部轮廓" loading="lazy">
-              <figcaption>面部网格与轮廓示意</figcaption>
-            </figure>
-            <header class="project-heading">
-              <h3 id="mesh-title"><a href="./projects.html#face-mesh">3D 数字人驱动</a></h3>
-              <p class="meta"><span>语音驱动网格与 4D 人脸标注</span><span class="date"><time datetime="2022-06">2022.06</time> – <time datetime="2023-05">2023.05</time></span></p>
-            </header>
-            <p class="abstract">用 <strong>235 维</strong> 3DMM 系数描述面部运动，针对闭口音、开口音和爆破音训练语音驱动模型。标注工具从二维渲染图提取眼、嘴轮廓，再将其反投影到 4D 人脸数据。</p>
+          <article id="gaussian-splatting">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <g transform="rotate(-34 20 20)">
+                <ellipse cx="19" cy="11" rx="10" ry="3.5"/>
+                <ellipse cx="15" cy="20" rx="12" ry="4" fill="var(--tint)"/>
+                <ellipse cx="24" cy="29" rx="10" ry="3.5"/>
+                <circle cx="34" cy="17" r="2.2"/>
+                <circle cx="6" cy="28" r="1.5"/>
+              </g>
+            </svg>
+            <h3>3DGS重建</h3>
           </article>
-
-          <article class="project" id="pose" aria-labelledby="pose-title">
-            <figure>
-              <img src="./pose.png" width="836" height="446" alt="三维物体的包围框和局部坐标轴" loading="lazy">
-              <figcaption>物体位姿与坐标系示意</figcaption>
-            </figure>
-            <header class="project-heading">
-              <h3 id="pose-title"><a href="./projects.html#pose">3D 对象 6DoF 位姿估计</a></h3>
-              <p class="meta"><span>华为 HMS AR Engine · 门店 AR 看车</span><span class="date"><time datetime="2020-11">2020.11</time> – <time datetime="2022-05">2022.05</time></span></p>
-            </header>
-            <p class="abstract">在弱纹理和复杂光照下，用稠密特征匹配估计物体的位置与朝向，并用物理渲染合成训练数据。<span class="unit">5 cm / 5°</span> 判据下的位姿准确率从 80.2% 提升至 <strong>92.6%</strong>。</p>
+          <article id="nerf">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <circle cx="20" cy="20" r="12" fill="var(--tint)"/>
+              <ellipse cx="20" cy="20" rx="19" ry="6" transform="rotate(-32 20 20)"/>
+              <ellipse cx="20" cy="20" rx="6" ry="12" transform="rotate(-32 20 20)"/>
+              <circle cx="34" cy="9" r="2.2" fill="currentColor"/>
+            </svg>
+            <h3>NeRF数字人重建驱动</h3>
+          </article>
+          <article id="differentiable-rendering">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <path d="m20 3 13 7-2 15-11 12L9 25 7 10z" fill="var(--tint)"/>
+              <path d="M7 10l13 6 13-6M9 25l11-9 11 9M20 3v34M9 25l11 4 11-4"/>
+            </svg>
+            <h3>可微渲染数字人</h3>
+          </article>
+          <article id="face-mesh">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <circle cx="20" cy="7" r="4" fill="var(--tint)"/>
+              <path d="m6 13 14 4 14-4m-14-2v13m-9 10 9-10 9 10"/>
+              <g fill="white">
+                <circle cx="6" cy="13" r="2.5"/><circle cx="34" cy="13" r="2.5"/>
+                <circle cx="11" cy="34" r="2.5"/><circle cx="29" cy="34" r="2.5"/>
+                <circle cx="20" cy="24" r="2.5"/>
+              </g>
+            </svg>
+            <h3>3D传统数字人驱动</h3>
+          </article>
+          <article id="pose">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <path d="m20 3 15 8v17l-15 9-15-9V11z"/>
+              <path d="m20 19 15-8v17l-15 9z" fill="var(--tint)"/>
+              <path d="m5 11 15 8m0-16v17L5 28m15-8 15 8" stroke-dasharray="2 3"/>
+              <path d="m5 11 15 8"/>
+            </svg>
+            <h3>3D位姿估计</h3>
+          </article>
+          <article id="tracking">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M4 13V5h8m16 0h8v8m0 14v8h-8m-16 0H4v-8"/>
+              <circle cx="20" cy="16" r="5" fill="var(--tint)"/>
+              <path d="M11 30c0-9 18-9 18 0z" fill="var(--tint)"/>
+            </svg>
+            <h3>2D检测/跟踪/重识别</h3>
           </article>
         </div>
       </section>
 
-      <section id="about" class="experience" aria-labelledby="about-heading">
-        <h2 id="about-heading">个人经历</h2>
+      <section id="about" aria-labelledby="about-heading">
+        <h2 id="about-heading">个人经历 <span lang="en">Background</span></h2>
         <dl>
           <dt>研发</dt>
           <dd>华为杭研 · 多媒体算法工程师<br>浙江大华技术股份有限公司 · 智能算法工程师</dd>
@@ -105,7 +146,7 @@
           <dd>为 <a href="https://gitee.com/mindspore/models/tree/master/official/cv/PVNet">MindSpore 的 PVNet 模型</a>适配昇腾平台。<br>获授权发明专利 4 项，涉及安防视觉与医学影像。</dd>
         </dl>
       </section>
-      <footer><a href="#top">回到顶部</a></footer>
+      <footer><a href="#top">回到顶部 ↑</a></footer>
     </main>
   </body>
 </html>

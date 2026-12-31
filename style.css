@@ -294,3 +294,36 @@ footer { text-align: right; padding: 22px 0 36px; font-size: .9rem; }
 .case figure { display: flex; flex-direction: column; }
 .credit { order: 1; margin-top: 8px; color: #586b80; font-size: .82rem; line-height: 1.7; }
 .case video { flex: none; }
+
+.case .promo {
+  max-width: 760px;
+  margin-inline: auto;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #000;
+  color: white;
+}
+.promo figcaption {
+  padding: 12px 16px;
+  font-size: .92rem;
+  font-weight: 500;
+}
+.promo figcaption span { float: right; color: #aecff5; font-weight: 400; }
+.promo video {
+  width: 100%;
+  max-height: none;
+  border-radius: 0;
+  background: black;
+  aspect-ratio: auto 2212 / 1426;
+}
+.promo .playback { margin: 0 4%; }
+.promo .toggle, .promo .expand { color: #9acbff; }
+.promo .time { color: #c3cfe0; }
+.promo input { accent-color: #9acbff; }
+.intro-image { cursor: zoom-in; }
+.intro-image img { display: block; width: 100%; height: auto; }
+.example { margin-bottom: 42px; }
+@media (max-width: 680px) {
+  .promo figcaption { font-size: .8rem; padding: 10px 12px; }
+  .example { margin-bottom: 32px; }
+}

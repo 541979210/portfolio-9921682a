@@ -8,7 +8,7 @@
     <title>连续帧线稿上色 · 任洲甫</title>
     <link rel="icon" type="image/png" href="./monogram.png">
     <link rel="stylesheet" href="./fonts.css">
-    <link rel="stylesheet" href="./style.css?v=3">
+    <link rel="stylesheet" href="./style.css?v=4">
   </head>
   <body>
     <main class="case">
@@ -28,45 +28,21 @@
         <p>给定一张参考图，自动为整段动画线稿上色。即使角色转身或改变表情，也能保持配色一致，减少溢色和闪烁。</p>
       </header>
 
-      <figure>
-        <figcaption class="credit">任务示例 · <a href="https://luckyhzt.github.io/lvcd/" rel="nofollow">LVCD ↗</a>（Zhitong Huang、Mohan Zhang、Jing Liao，2024）<br>动画素材取自《幽灵公主》。下方性能数据来自我的商用项目。</figcaption>
-        <div class="labels"><span>参考图</span><span>输入线稿</span><span>上色结果</span></div>
-        <video controls muted playsinline loop preload="metadata" aria-label="LVCD 连续帧上色示例，依次展示参考图、动态线稿和上色结果">
-          <source media="(max-width: 680px)" src="./colorization-mobile.mp4" type="video/mp4">
-          <source src="./colorization.mp4" type="video/mp4">
-          <a href="./colorization.mp4">打开上色演示视频</a>
+      <figure class="promo">
+        <figcaption>华为「天生会画」宣传片 <span>连续帧上色</span></figcaption>
+        <video controls muted playsinline loop preload="metadata" aria-label="华为宣传片，在 MatePad Pro 上选中多帧线稿并批量上色">
+          <source src="./gopaint.mp4" type="video/mp4">
+          <a href="./gopaint.mp4">打开宣传片</a>
         </video>
         <div class="playback" hidden>
           <button type="button" class="toggle">播放</button>
-          <input aria-label="视频进度（秒）" type="range" min="0" max="8.333" step="0.01" value="0">
-          <span class="time">0.0 / 8.3 s</span>
-          <a class="expand" href="./colorization.mp4" target="_blank" rel="noopener">原尺寸 ↗</a>
+          <input aria-label="华为宣传片进度（秒）" type="range" min="0" max="6" step="0.01" value="0">
+          <span class="time">0.0 / 6.0 s</span>
+          <a class="expand" href="./gopaint.mp4" target="_blank" rel="noopener">原尺寸 ↗</a>
         </div>
-        <script>
-          const video = document.querySelector("video");
-          const toggle = document.querySelector(".toggle");
-          const progress = document.querySelector(".playback input");
-          const elapsed = document.querySelector(".time");
-          video.controls = false;
-          video.autoplay = !matchMedia("(prefers-reduced-motion: reduce)").matches;
-          document.querySelector(".playback").hidden = false;
-          function togglePlayback() {
-            if (video.paused) video.play();
-            else video.pause();
-          }
-          toggle.onclick = video.onclick = togglePlayback;
-          video.onplay = () => toggle.textContent = "暂停";
-          video.onpause = () => toggle.textContent = "播放";
-          video.onloadedmetadata = () => {
-            progress.max = video.duration;
-            document.querySelector(".expand").href = video.currentSrc;
-          };
-          video.ontimeupdate = () => {
-            progress.value = video.currentTime;
-            elapsed.textContent = video.currentTime.toFixed(1) + " / " + video.duration.toFixed(1) + " s";
-          };
-          progress.oninput = () => video.currentTime = Number(progress.value);
-        </script>
+        <a class="intro-image" href="./gopaint.png" target="_blank" rel="noopener" aria-label="查看华为连续帧上色功能介绍原图">
+          <img src="./gopaint.png" width="1246" height="390" alt="华为天生会画功能介绍，选择一张上色参考帧，为多帧线稿连续批量智能上色。">
+        </a>
       </figure>
 
       <section class="outcomes">
@@ -77,6 +53,25 @@
           <div><strong>+0.8 <small>分以上</small></strong><span>主观 MOS</span> <span>对比 U-Net</span></div>
         </div>
         <p>这套算法用于华为「天生会画」首版商用线稿上色功能，连续帧上色随 MatePad Pro 新品发布。</p>
+      </section>
+
+      <section class="example">
+        <h2>上色任务示例 <span lang="en">LVCD</span></h2>
+        <figure>
+          <figcaption class="credit">示例来源 · <a href="https://luckyhzt.github.io/lvcd/" rel="nofollow">LVCD ↗</a>（Zhitong Huang、Mohan Zhang、Jing Liao，2024）<br>动画素材取自《幽灵公主》。</figcaption>
+          <div class="labels"><span>参考图</span><span>输入线稿</span><span>上色结果</span></div>
+          <video controls muted playsinline loop preload="metadata" aria-label="LVCD 连续帧上色示例，依次展示参考图、动态线稿和上色结果">
+            <source media="(max-width: 680px)" src="./colorization-mobile.mp4" type="video/mp4">
+            <source src="./colorization.mp4" type="video/mp4">
+            <a href="./colorization.mp4">打开上色演示视频</a>
+          </video>
+          <div class="playback" hidden>
+            <button type="button" class="toggle">播放</button>
+            <input aria-label="LVCD 示例进度（秒）" type="range" min="0" max="8.333" step="0.01" value="0">
+            <span class="time">0.0 / 8.3 s</span>
+            <a class="expand" href="./colorization.mp4" target="_blank" rel="noopener">原尺寸 ↗</a>
+          </div>
+        </figure>
       </section>
 
       <section class="methods">
@@ -96,5 +91,33 @@
       </section>
       <footer><a href="./index.html#projects">← 返回明星项目</a></footer>
     </main>
+    <script>
+      const autoplay = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+      for (const figure of document.querySelectorAll(".case figure")) {
+        const video = figure.querySelector("video");
+        const toggle = figure.querySelector(".toggle");
+        const progress = figure.querySelector("input");
+        const elapsed = figure.querySelector(".time");
+        video.controls = false;
+        video.autoplay = autoplay;
+        figure.querySelector(".playback").hidden = false;
+        function togglePlayback() {
+          if (video.paused) video.play();
+          else video.pause();
+        }
+        toggle.onclick = video.onclick = togglePlayback;
+        video.onplay = () => toggle.textContent = "暂停";
+        video.onpause = () => toggle.textContent = "播放";
+        video.onloadedmetadata = () => {
+          progress.max = video.duration;
+          figure.querySelector(".expand").href = video.currentSrc;
+        };
+        video.ontimeupdate = () => {
+          progress.value = video.currentTime;
+          elapsed.textContent = video.currentTime.toFixed(1) + " / " + video.duration.toFixed(1) + " s";
+        };
+        progress.oninput = () => video.currentTime = Number(progress.value);
+      }
+    </script>
   </body>
 </html>

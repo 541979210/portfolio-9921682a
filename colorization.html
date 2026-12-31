@@ -8,7 +8,7 @@
     <title>连续帧线稿上色 · 任洲甫</title>
     <link rel="icon" type="image/png" href="./monogram.png">
     <link rel="stylesheet" href="./fonts.css">
-    <link rel="stylesheet" href="./style.css?v=4">
+    <link rel="stylesheet" href="./style.css?v=5">
   </head>
   <body>
     <main class="case">
@@ -48,10 +48,11 @@
       <section class="outcomes">
         <h2>我的项目成果 <span lang="en">Results</span></h2>
         <div class="metrics">
-          <div><strong>5.7 <small>秒/帧</small></strong><span>昇腾 310P</span> <span>端到端推理</span></div>
+          <div><strong>5.7 <small>秒/帧</small></strong>昇腾 310P（等效NVIDIA T4）<sup>*</sup></div>
           <div><strong>近 20 <small>倍</small></strong>推理速度提升</div>
-          <div><strong>+0.8 <small>分以上</small></strong><span>主观 MOS</span> <span>对比 U-Net</span></div>
+          <div><strong>+0.8 <small>分以上</small></strong>MOS对比基线</div>
         </div>
+        <p class="metric-note">* 仅按 FP16 理论峰值算力近似对比。5.7 秒/帧为昇腾 310P 上的端到端实测耗时。</p>
         <p>这套算法用于华为「天生会画」首版商用线稿上色功能，连续帧上色随 MatePad Pro 新品发布。</p>
       </section>
 
@@ -74,17 +75,39 @@
         </figure>
       </section>
 
+      <section class="challenges">
+        <h2>挑战难点 <span lang="en">Challenges</span></h2>
+        <dl>
+          <div>
+            <dt>配色歧义</dt>
+            <dd>同一幅线稿可以有多种配色。角色姿态改变后，模型需要把参考图中的颜色匹配到新的轮廓上。</dd>
+          </div>
+          <div>
+            <dt>跨帧颜色漂移</dt>
+            <dd>逐帧看，配色可能都合理。连续播放时，同一部位的细微色差会变成明显的闪烁。</dd>
+          </div>
+          <div>
+            <dt>高质量配对数据稀缺</dt>
+            <dd>线稿轮廓需要与彩色图的色块边界精确对齐。细节越密集，制作和校对样本的成本越高。</dd>
+          </div>
+          <div>
+            <dt>推理延迟与显存占用</dt>
+            <dd>视频扩散模型参数量大，还需多步去噪。引入历史帧有助于稳定配色，也会增加计算量和显存占用。</dd>
+          </div>
+        </dl>
+      </section>
+
       <section class="methods">
         <h2>关键方法 <span lang="en">Approach</span></h2>
         <dl>
           <dt>参考图引导配色</dt>
-          <dd>同一幅线稿可以有多种配色。我将线稿与潜空间特征对齐后沿通道拼接，再通过级联模块将线稿条件注入 DiT 自注意力层。当前帧与历史帧、参考图共同计算注意力，让模型根据参考配色和前后文判断每个区域的颜色。</dd>
+          <dd>我将线稿与潜空间特征对齐后沿通道拼接，再通过级联模块将线稿条件注入 DiT 自注意力层。当前帧与历史帧、参考图共同计算注意力，让模型根据参考配色和前后文判断每个区域的颜色。</dd>
           <dt>减少边界溢色</dt>
           <dd>用 3D RoPE 分别编码时间和横纵坐标，再根据线条的时空密度自适应调整位置编码，让模型更关注线条密集的区域。</dd>
           <dt>抑制帧间闪烁</dt>
           <dd>推理时让相邻片段共享部分线稿帧。重叠帧会增加计算量，但能缓解 VAE 时序压缩引起的颜色漂移。</dd>
           <dt>生成配对数据</dt>
-          <dd>高质量线稿与彩色图的配对成本高。我用真实和合成线稿微调图像编辑模型，再用它生成训练样本，提高线稿质量和图像结构的一致性。</dd>
+          <dd>我用真实和合成线稿微调图像编辑模型，再用它生成训练样本，提高线稿质量和图像结构的一致性。</dd>
           <dt>加速模型推理</dt>
           <dd>通过时间步蒸馏减少采样步数，结合 VAE 蒸馏、线性注意力、剪枝和量化，降低模型在昇腾 310P 上的推理开销。</dd>
         </dl>
